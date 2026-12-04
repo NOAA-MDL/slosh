@@ -3,7 +3,7 @@ layout: default
 title: SLOSH
 permalink: /
 ---
-<!-- README.md                                       Last Change: 2026-11-23 -->
+<!-- README.md                                       Last Change: 2026-12-04 -->
 
 Welcome to the repository for the **Sea, Lake, and Overland Surges from
 Hurricanes (SLOSH)** model.
@@ -77,6 +77,13 @@ to the following documentation:
 4. [stm-file Specification](./docs/stmFile.md):
    Detailed documentation on how to format, run, and interact with 6-hourly
    `stm-file` storm inputs.
+
+<!----------------------------------------------------------------------------->
+## FEEDBACK
+
+Issues and pull requests are turned off on GitHub, so this repository does not
+take them.  Please email [Arthur Taylor](mailto:Arthur.Taylor@noaa.gov) with
+questions, problems, or suggested changes.
 
 <!----------------------------------------------------------------------------->
 ## DISCLAIMER
