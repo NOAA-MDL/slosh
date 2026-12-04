@@ -3,7 +3,7 @@ layout: default
 title: Setup (MSYS)
 order: 2
 ---
-<!-- Setup-MSYS.md                                   Last Change: 2026-11-23 -->
+<!-- Setup-MSYS.md                                   Last Change: 2026-12-04 -->
 
 This document is intended to help the user install [MSYS](http://www.msys2.org)
 and start using it.
@@ -48,7 +48,7 @@ and start using it.
 <!----------------------------------------------------------------------------->
 ## PACKAGE MANAGEMENT
 
-MSYS uses 'pacman' for its package management.  Some key commands are:
+MSYS uses 'pacman' for its package management. Some key commands are:
 
 * `pacman -Sy` - Update database of versions.
 * `pacman -Su` - Update installed packages.
@@ -92,7 +92,7 @@ packages, and install extra packages required by the SLOSH model.
 Beyond installing basic packages, updating your configuration files will
 significantly improve your MSYS experience. The steps below update `.vimrc`,
 `.bash_profile`, `.bashrc`, and `.minttyrc` to enhance Vim, Bash, and the
-terminal.  The `.bash_profile` and `.bashrc` steps only add to the defaults
+terminal. The `.bash_profile` and `.bashrc` steps only add to the defaults
 that MSYS provides.
 
 1. Minimal ~/.vimrc

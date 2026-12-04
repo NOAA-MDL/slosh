@@ -3,23 +3,23 @@ layout: default
 title: Setup (WSL)
 order: 3
 ---
-<!-- Setup-WSL.md                                    Last Change: 2026-11-23 -->
+<!-- Setup-WSL.md                                    Last Change: 2026-12-04 -->
 
 This document is intended to help the user install the Windows Subsystem for
 Linux ([WSL](https://learn.microsoft.com/windows/wsl/)) with Debian and prepare
-it to build the SLOSH model.  It is an alternative to
+it to build the SLOSH model. It is an alternative to
 [setup-msys](./Setup-MSYS.md) for those who prefer a Linux environment.
 
 <!----------------------------------------------------------------------------->
 ## ADMINISTRATOR PERMISSION
 
 Step 1 of the installation requires **MS-Windows administrator** rights, which
-are usually held by IT rather than the owner of the PC.  On some PCs the Windows
-features are already on, so try step 2 first.  If `wsl --install` says a feature
+are usually held by IT rather than the owner of the PC. On some PCs the Windows
+features are already on, so try step 2 first. If `wsl --install` says a feature
 is missing or disabled, ask your IT support to enable WSL (Windows Subsystem for
-Linux) for you.  WSL also needs hardware virtualization turned on in the
-BIOS/UEFI.  If `wsl --install` reports that virtualization is disabled, IT must
-enable it.  Everything after that uses only your own accounts.
+Linux) for you. WSL also needs hardware virtualization turned on in the
+BIOS/UEFI. If `wsl --install` reports that virtualization is disabled, IT must
+enable it. Everything after that uses only your own accounts.
 
 <!----------------------------------------------------------------------------->
 ## INSTALLATION
@@ -49,7 +49,7 @@ enable it.  Everything after that uses only your own accounts.
 <!----------------------------------------------------------------------------->
 ## PACKAGE MANAGEMENT
 
-Debian uses 'apt' for its package management.  Some key commands are:
+Debian uses 'apt' for its package management. Some key commands are:
 
 * `sudo apt update` - Update the database of versions.
 * `sudo apt upgrade` - Update installed packages.
@@ -74,17 +74,17 @@ sudo apt install curl xz-utils    # download files; unpack the compiler
 sudo apt install vim man-db       # editor; 'man' help pages (optional)
 ```
 
-SLOSH uses its own copy of the gcc compiler (v4.5.0).  Downloading it and
+SLOSH uses its own copy of the gcc compiler (v4.5.0). Downloading it and
 putting it in your path is the first step (**Linux**) of
-[install-slosh](./Install-SLOSH.md).  The 32-bit libraries are needed because
-the SLOSH Linux makefile compiles in 32-bit mode by default.  A new Debian
+[install-slosh](./Install-SLOSH.md). The 32-bit libraries are needed because
+the SLOSH Linux makefile compiles in 32-bit mode by default. A new Debian
 install has neither `curl` nor `xz-utils`, which the download and unpacking of
 the compiler need.
 
 <!----------------------------------------------------------------------------->
 ## CONFIGURATION FILES (OPTIONAL)
 
-Debian already provides a usable `~/.bashrc` and `~/.profile`.  A minimal
+Debian already provides a usable `~/.bashrc` and `~/.profile`. A minimal
 `~/.vimrc` will improve vim:
 
 ```bash
@@ -97,7 +97,7 @@ Enter the following [vimrc](./config/vimrc)
 ## NEXT STEPS
 
 Keep the SLOSH files in your Linux home directory (`~`), not under `/mnt/c`,
-since Linux file access there is much slower.  Continue with
+since Linux file access there is much slower. Continue with
 [install-slosh](./Install-SLOSH.md).
 
 <!----------------------------------------------------------------------------->

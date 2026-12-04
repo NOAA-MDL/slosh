@@ -90,7 +90,7 @@
 <nav class="side-nav">
   <a class="look-btn side-look" id="lookBtn" href="{{ page.url | relative_url }}?look=dark" onclick="return switchLook(event)" title="Switch between the classic (light) and the dark look. Ctrl-click or middle-click: open in a new tab.">Dark</a>
   {% if site.sdp %}
-  <a class="side-link" href="{{ site.sdp.url }}" target="_blank" rel="noopener noreferrer">{{ site.sdp.title }} &#8599;</a>
+  <a class="side-link" href="{{ site.sdp.url }}">{{ site.sdp.title }} &rarr;</a>
   {% endif %}
   <span class="side-sep"></span>
   <a class="side-btn side-home" href="{{ '/' | relative_url }}">{{ site.title }}</a>

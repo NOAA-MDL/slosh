@@ -82,7 +82,7 @@ to the following documentation:
 ## FEEDBACK
 
 Issues and pull requests are turned off on GitHub, so this repository does not
-take them.  Please email [Arthur Taylor](mailto:Arthur.Taylor@noaa.gov) with
+take them. Please email [Arthur Taylor](mailto:Arthur.Taylor@noaa.gov) with
 questions, problems, or suggested changes.
 
 <!----------------------------------------------------------------------------->

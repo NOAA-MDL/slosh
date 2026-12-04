@@ -3,7 +3,7 @@ layout: default
 title: About SLOSH
 order: 1
 ---
-<!-- About-SLOSH.md                                  Last Change: 2026-11-23 -->
+<!-- About-SLOSH.md                                  Last Change: 2026-12-04 -->
 
 This page details the scientific and operational foundation of the Sea, Lake,
 and Overland Surges from Hurricanes (SLOSH) model[^1].
@@ -19,12 +19,30 @@ routing and the overtopping of barriers such as levees, dunes, and roads[^1].
 The model utilizes a polar, elliptical, or hyperbolic Arakawa-B grid system[^2].
 This continuously varying grid allows for high spatial resolution in localized
 bays and coastlines while stretching to a coarser mesh in deep ocean waters to
-minimize computational load[^1][^2].
+minimize computational load[^1][^2]. Water heights are computed at the cell
+centers and momentum at the cell corners, and the coarser cells allow larger
+time steps, which must still satisfy the CFL (Courant-Friedrichs-Lewy)
+stability condition of the differential equations.
 
-Topographic and bathymetric data are referenced to a common datum, traditionally
-the National Geodetic Vertical Datum of 1929 (NGVD-29) or the newer North
-American Vertical Datum of 1988 (NAVD-88)[^2]. SLOSH incorporates various
-sub-grid scale features, including:
+**Vertical datum:** Topographic and bathymetric data are referenced to a common
+vertical datum. Currently the North American Vertical Datum of 1988 (NAVD-88)
+is used for the CONUS basins, while an "Island Datum" is used for all the
+island basins (Puerto Rico, U.S. Virgin Islands, Hawaii, Guam, and American
+Samoa). Historically SLOSH used the
+National Geodetic Vertical Datum of 1929 (NGVD-29), but those basins have been
+retired.
+
+**Horizontal datum:** SLOSH uses an Earth with a semi-major axis A of
+6,378,294 m and an eccentricity E of 0.082 437 112 686 627. That implies a
+semi-minor axis B = A * sqrt(1 - E^2) = 6,356,584 m and an inverse flattening
+A / (A - B) = 293.7952. This corresponds closely to the Clarke 1880 ellipsoid,
+except for an accidental swap of the tens and ones digits in A (Clarke 1880 has
+6,378,249 m). More recently, SLOSH has been moving to the Geodetic Reference
+System of 1980 (GRS-80) ellipsoid, with an A of 6,378,137 m and an E of
+0.081 819 191 042 815 8. (WGS84 has the same A, but its E is
+0.081 819 190 842 621 5.)
+
+SLOSH incorporates various sub-grid scale features, including:
 
 * 1-dimensional flow for rivers and streams[^3].
 * Channel flow with chokes and expansions[^3].
@@ -53,7 +71,7 @@ A constant drag coefficient is applied to compute the transfer of momentum from
 the air to the water, which reduces the model's sensitivity to minor wind speed
 errors by creating compensating convergence effects in the wind field[^1][^2].
 
-## 3. ADDITIONAL PHYSICS: TIDES AND WAVES
+## 3. ADDITIONAL PHYSICS: TIDES, WAVES AND RIVERS
 
 **Astronomical Tides:**
 The model accounts for finite amplitude effects. Historically, SLOSH did not
@@ -81,8 +99,16 @@ historically been coupled to various wave models to account for wave set-up.
 SLOSH was first coupled to SWAN; however, that code was not added to operations
 due to it taking too long to run. More recently SLOSH has been coupled to a
 second-generation wave model from the Great Lakes and that has been placed in
-operations.  However, because that code is currently unstable, it has also been
+operations. However, because that code is currently unstable, it has also been
 omitted from this repository.
+
+**Rivers and Rain:**
+SLOSH represents rivers only as sub-grid, one-dimensional flow features (see
+section 1). We are experimenting with river flow as a boundary condition at the
+point where a river enters a basin. A basin reaches inland to at least the 50
+foot contour, so that point is the downstream end of the river. This is not
+part of the model in this repository. Rain as a source of water is not
+currently modeled.
 
 ## 4. OPERATIONAL FORECAST PRODUCTS
 
@@ -108,7 +134,81 @@ guidance products:
   Ensemble Forecast System (GEFS), and Canadian Global Ensemble Prediction
   System (GEPS)[^2].
 
-## 5. MODEL ACCURACY AND VISUALIZATION
+## 5. GEOGRAPHIC COVERAGE
+
+SLOSH runs on *basins*. A basin is a grid (see section 1) that covers a stretch
+of coast, and it has a short name, such as `NY3` (New York). The basins below
+are the ones in the latest implementations: P-Surge v3.2.1 (July 22, 2026) and
+P-ETSS v1.4.5 (July 7, 2026). In the maps, each basin is a grey shape labeled
+with its name. NHC also shows its own, updated map of the
+basins, which it uses for the latest MEOWs and MOMs (see NHC's
+<a href="https://www.nhc.noaa.gov/nationalsurge/" target="_blank"
+rel="noopener">National Storm Surge Hazard Maps</a> page, and its
+<a href="https://www.nhc.noaa.gov/nationalsurge/images/SLOSHOperationalBasins_2025.png"
+target="_blank" rel="noopener">basin map</a>, a large image).
+
+## 6. P-SURGE COVERAGE
+
+P-Surge runs on fine-resolution basins along the Atlantic, Gulf, Hawaii, Puerto
+Rico, U.S. Virgin Islands, Guam, and American Samoa coasts (Hawaii, Guam and
+American Samoa are in the sub-windows on the left):
+
+![P-Surge basins](./images/coverage-psurge.jpg)
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+| (OCONUS) | (Gulf) | (Florida) | (Atlantic) |
+| --- | --- | --- | --- |
+| <mark>HKW5: Kauai&ast;</mark> | EBR3: Laguna Madre | EPN3: Pensacola Bay | PN2: Penobscot |
+| <mark>HHN5: Oahu&ast;</mark> | CR3: Corpus Christi | HPA2: Panama City | PV2: Providence |
+| <mark>HMA5: Maui&ast;</mark> | PS2: Matagorda Bay | AP3: Apalachicola Bay | NY3: New York |
+| <mark>HHW5: Hawaii&ast;</mark> | EGL3: Galveston Bay | CD2: Cedar Key | DE3: Delaware Bay |
+| <mark>HGU5: Guam&ast;&ast;</mark> | EBP3: Sabine Lake | ETP3: Tampa Bay | CP5: Chesapeake Bay |
+| <mark>HAS1: American Samoa&ast;&ast;</mark> | LF2: Vermillion Bay | HSFD: SW Florida | HOR3: Norfolk |
+| <mark>HSJ3: Puerto Rico&ast;</mark> | MS7: New Orleans | <mark>HSFE: South Florida&ast;</mark> | HT3: Pamlico Sound |
+| EVI2: US Virgin Islands | EMO2: Mobile Bay | <mark>HSFF: SE Florida&ast;</mark> | IL3: Wilmington |
+| | | <mark>EOK3: Okeechobee&ast;</mark> | HCH2: Charleston |
+| | | EJX3: Jacksonville | ESV4: Savannah |
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+\* A basin that P-ETSS does not have (or, for Puerto Rico, a basin with another
+name: `HSJ2` in P-ETSS).  
+\*\* The Guam and American Samoa basins are experimental.
+
+## 7. P-ETSS COVERAGE
+
+P-ETSS uses the same kind of basins for the contiguous U.S., Puerto Rico and
+the U.S. Virgin Islands, with some differences in the Florida basins, plus
+basins for Seattle, San Francisco and Alaska. Larger, coarse basins (`NEP`,
+`EXM`, `EGLC`, `EGOA`, and `EBBC`) cover the surrounding ocean (Alaska is in the
+sub-window on the left):
+
+![P-ETSS basins](./images/coverage-petss.jpg)
+
+<!-- markdownlint-disable MD013 MD033 -->
+
+| <mark>(Coarse)&ast;</mark> | <mark>(AK)&ast;</mark> | (Gulf) | (Florida) | (Atlantic) |
+| --- | --- | --- | --- | --- |
+| EBBC: Bering Beaufort Chukchi Sea | HSCC: Deadhorse | EBR3: Laguna Madre | EPN3: Pensacola Bay | PN2: Penobscot |
+| EGOA: Gulf of Alaska | HAWI: Wainwright | CR3: Corpus Christi | HPA2: Panama City | PV2: Providence |
+| NEP: West Coast | HOTZ: Kotzebue | PS2: Matagorda Bay | AP3: Apalachicola Bay | NY3: New York |
+| EGLC: Gulf of America | HOME: Nome | EGL3: Galveston Bay | CD2: Cedar Key | DE3: Delaware Bay |
+| EXM: East Coast | HAKN: King Salmon | EBP3: Sabine Lake | ETP3: Tampa Bay | CP5: Chesapeake Bay |
+| | | LF2: Vermillion Bay | <mark>EFM2: Fort Myers&ast;</mark> | HOR3: Norfolk |
+| | <mark><b>(Pacific)&ast;</b></mark> | MS7: New Orleans | HSFD: SW Florida | HT3: Pamlico Sound |
+| | HSEA: Seattle | EMO2: Mobile Bay | <mark>EKE2: Florida Bay&ast;</mark> | IL3: Wilmington |
+| | HSFO: San Francisco | | <mark>HMI3: Biscayne Bay&ast;</mark> | HCH2: Charleston |
+| | | | <mark>PB3: Palm Beach&ast;</mark> | ESV4: Savannah |
+| | | | <mark>CO2: Cape Canaveral&ast;</mark> | <mark>HSJ2: Puerto Rico&ast;</mark> |
+| | | | EJX3: Jacksonville | EVI2: US Virgin Island |
+
+<!-- markdownlint-enable MD013 MD033 -->
+
+\* A basin that P-Surge does not have (or, for Puerto Rico, a basin with
+another name: `HSJ3` in P-Surge).
+
+## 8. MODEL ACCURACY AND VISUALIZATION
 
 When precise meteorological driving parameters (track, intensity, size) are
 provided, the SLOSH model predicts significant surge heights to an accuracy of

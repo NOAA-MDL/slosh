@@ -3,7 +3,7 @@ layout: default
 title: Install SLOSH
 order: 4
 ---
-<!-- Install-SLOSH.md                                Last Change: 2026-11-23 -->
+<!-- Install-SLOSH.md                                Last Change: 2026-12-04 -->
 
 This document is intended to help the user start to use the SLOSH model.
 
@@ -13,8 +13,8 @@ This document is intended to help the user start to use the SLOSH model.
 ### SYSTEM
 
 These instructions assume you are building SLOSH on **MS-WINDOWS** with
-**MSYS**, or on **Linux** (for example Debian in **WSL**).  Where the steps
-differ they are marked **MSYS** or **Linux**.  If neither has been installed,
+**MSYS**, or on **Linux** (for example Debian in **WSL**). Where the steps
+differ they are marked **MSYS** or **Linux**. If neither has been installed,
 please see [setup-msys](./Setup-MSYS.md) or [setup-wsl](./Setup-WSL.md)
 for how to install one.
 
@@ -37,7 +37,7 @@ In 2017, with the migration of NWS's simulation studies to the supercomputer and
 NWS's implementation of P-Surge and P-ETSS, the official compiler shifted to
 both purchased (intel) and free (gcc) options.
 
-These instructions assume you will use gcc v4.5.0.  To get a copy of gcc v4.5.0:
+These instructions assume you will use gcc v4.5.0. To get a copy of gcc v4.5.0:
 
 #### MSYS
 
@@ -173,8 +173,8 @@ then:
 ## 4. BUILD SLOSH
 
 **NOTE** - (**MSYS**) While `$HOME/mingw32/bin` should be in the path (based on
-the provided `.bash_profile`), it may not be able to find it.  This is likely
-because you forgot to restart the terminal after step 1.  To fix, either:
+the provided `.bash_profile`), it may not be able to find it. This is likely
+because you forgot to restart the terminal after step 1. To fix, either:
 
 1. **Restart the terminal.**
 2. Or add it to the path:
@@ -206,7 +206,7 @@ SLOSH has the following utility programs:
 
 **stm2trk** is a utility program used to convert a stm-file consisting of 13
 6-hr storm parameters to a trk-file consisting of 100 1-hr storm parameters
-which is used as input by the SLOSH parametric wind model.  For information
+which is used as input by the SLOSH parametric wind model. For information
 about the stm-file specification see: [stm-file](./stmFile.md).
 
 ```bash
@@ -215,10 +215,10 @@ make install
 make clean
 ```
 
-**rexout** is a utility program used to work with SLOSH rex-file output.  A
+**rexout** is a utility program used to work with SLOSH rex-file output. A
 SLOSH rex-file consists of model output water heights at every grid cell at
 specific time snapshots (typically at 10-min) along with the parameters to
-recreate the wind field at those same time snapshots.  **rexout** allows the
+recreate the wind field at those same time snapshots. **rexout** allows the
 user to probe the rex-file at specific grid cells, or convert snapshots to a
 csv-file.
 
@@ -228,10 +228,10 @@ make install
 make clean
 ```
 
-**envutil** is a utility program used to work with SLOSH env-file output.  A
+**envutil** is a utility program used to work with SLOSH env-file output. A
 SLOSH env-file consists of model output water heights at every grid cell.
 Typically the value represents the maximum the cell attained at any point during
-the model run.  However, there are modes (particularly useful with P-Surge),
+the model run. However, there are modes (particularly useful with P-Surge),
 where the value represents the maximum over either a 6-hr or 1-hr time window.
 **envutil** allows the user to probe the env-file at specific points, compare
 env-files, or dump the data to txt-file.
@@ -245,11 +245,11 @@ make clean
 <!----------------------------------------------------------------------------->
 ## 6. TEST THE SLOSH MODEL
 
-**Disclaimer** Storm inputs are provided as part of the regression tests.  These
+**Disclaimer** Storm inputs are provided as part of the regression tests. These
 storm inputs are **not** official SLOSH inputs of record, nor have their results
-been compared to observations.  An official SLOSH input of record requires a
-human in the loop.  The human is needed to appropriately adjust the inputs to
-the imperfect parametric wind model to better match the observations.  To obtain
+been compared to observations. An official SLOSH input of record requires a
+human in the loop. The human is needed to appropriately adjust the inputs to
+the imperfect parametric wind model to better match the observations. To obtain
 official SLOSH inputs of record, one would need to contact NHC.
 
 ### Choose tests to run
@@ -270,7 +270,7 @@ cd ~/slosh/storms
 ### Run the tests
 
 Run all trk-files in ~/slosh/storms/testTrk through the SLOSH model,
-4 at a time, 1-CPU each, with the hardest first.  This will place the model
+4 at a time, 1-CPU each, with the hardest first. This will place the model
 results in `~/slosh/dev/workActive`
 
 ```bash
@@ -287,7 +287,7 @@ cd ~/slosh/dev
 ## 7. VALIDATE RESULTS
 
 The tests have slightly different results depending upon which compiler and
-optimization level.  We currently have published results for:
+optimization level. We currently have published results for:
 
 | Name           | Compiler    | Optimization | System        |
 | -------------- | ----------- | ------------ | ------------- |
@@ -303,12 +303,12 @@ When using `getAssets.sh all`, the default is for it to download `gcc450-o3` on
 to compile it with -O0.
 
 As mentioned in the **BUILD SLOSH UTILITY PROGRAMS** section, the output of the
-SLOSH model are env-files and rex-files.  The env-files typically contain the
-maximum a grid cell attains at any point during the model run.  The rex-files
+SLOSH model are env-files and rex-files. The env-files typically contain the
+maximum a grid cell attains at any point during the model run. The rex-files
 contain snapshots (typically at 10-min) of the water heights along with the
 parameters used to create the wind and pressure forcing fields at that time
-snapshot.  Additionally, the last frame contains the maximum each grid cell
-attained during the run.  So typically the last frame of the rex-file is
+snapshot. Additionally, the last frame contains the maximum each grid cell
+attained during the run. So typically the last frame of the rex-file is
 equivalent to the env-file.
 
 ### Check the answers
@@ -327,13 +327,13 @@ cd ~/slosh/dev
 <!----------------------------------------------------------------------------->
 ## 8. TEST SLOSH-GUI
 
-The **SLOSH-GUI** is currently only available for **MSYS**.  On Linux, or if you
-decided that you didn't want the **SLOSH-GUI**, then you can skip this section.  **Note** when using `getAssets.sh all`, the default is to download the
+The **SLOSH-GUI** is currently only available for **MSYS**. On Linux, or if you
+decided that you didn't want the **SLOSH-GUI**, then you can skip this section. **Note** when using `getAssets.sh all`, the default is to download the
 SLOSH-GUI along with the GUI assets.
 
 ### Start the SLOSH-GUI (and pre-requisite work)
 
-As a pre-requisite for the test, please uncompress the **CD2** tide files.  Note
+As a pre-requisite for the test, please uncompress the **CD2** tide files. Note
 they may already be uncompressed due to a previous run.
 
 ```bash

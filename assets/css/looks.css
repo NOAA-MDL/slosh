@@ -1,5 +1,5 @@
 /*------------------------------------------------------------------------------
- * @file    looks.css                                     Last Change: 2026-11-24
+ * @file    looks.css                                     Last Change: 2026-12-04
  * @author  Arthur.Taylor (NWS/OMD/MDSD)
  * @brief   Page layout, sidebar, and the classic and dark looks
  *----------------------------------------------------------------------------*/
@@ -237,6 +237,14 @@ html[data-look="dark"] a.look-btn:hover {
 .main-content ol,
 .main-content blockquote { max-width: 110ch; }
 pre, code, pre code { font-size: 14px; }
+.main-content img { max-width: 100%; height: auto; }  /* Maps */
+
+/* The highlight for marked table cells: a pale amber, not bright yellow */
+.main-content mark { background: #fbeec8; color: #000000; padding: 0 3px; }
+html[data-look="dark"] .main-content mark {
+  background: #4a3b18;
+  color: var(--text);
+}
 
 /* Printing is always plain (also from the dark look) */
 @media print {
