@@ -136,6 +136,9 @@ a.side-btn.side-kid { margin-left: 14px; font-size: 13px; }
   margin: 6px 0 4px 0;
 }
 
+/* The header stays white in both looks, so its text must stay dark */
+.nwsHead { color: #000000; }
+
 /* ----- Dark look ----- */
 html[data-look="dark"] {
   --bg: #060913;      /* Deep space: the page and the code blocks */
