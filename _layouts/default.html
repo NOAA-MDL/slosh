@@ -88,7 +88,11 @@
 
 <!-- SIDEBAR: look button, page list, and the outline of the current page -->
 <nav class="side-nav">
-  <a class="look-btn side-look" id="lookBtn" href="{{ page.url | relative_url }}?look=dark" onclick="return switchLook(event)" title="Switch between the classic (light) and the dark look. Ctrl-click or middle-click: open in a new tab.">Dark</a>
+  <div class="side-row">
+    <a class="look-btn side-look" id="lookBtn" href="{{ page.url | relative_url }}?look=dark" onclick="return switchLook(event)" title="Switch between the classic (light) and the dark look. Ctrl-click or middle-click: open in a new tab.">Dark view</a>
+    <a class="look-btn side-repo" href="{{ site.repoUrl }}/blob/main/{{ page.path }}"
+       title="The same page in the GitHub repository (the source view).">GitHub view</a>
+  </div>
   {% if site.sdp %}
   <a class="side-link" href="{{ site.sdp.url }}">{{ site.sdp.title }} &rarr;</a>
   {% endif %}
@@ -213,7 +217,7 @@
   function lookLabel() {
     var dark = document.documentElement.getAttribute('data-look') === 'dark';
     var btn = document.getElementById('lookBtn');
-    btn.textContent = dark ? 'Classic' : 'Dark';
+    btn.textContent = dark ? 'Classic view' : 'Dark view';
     btn.href = location.pathname + '?look=' + (dark ? 'classic' : 'dark');
   }
   function switchLook(ev) {

@@ -70,6 +70,7 @@ a.look-btn:visited {
   cursor: pointer;
 }
 a.look-btn:hover { background: #003399; color: #ffffff; }
+.side-row { display: flex; justify-content: space-between; }
 
 a.side-btn:link,
 a.side-btn:visited {

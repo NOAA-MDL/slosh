@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# @file    _config.yml                                   Last Change: 2026-11-23
+# @file    _config.yml                                   Last Change: 2026-12-04
 # @author  Arthur.Taylor (NWS/OMD/MDSD)
 # @brief   Jekyll settings for the SLOSH pages (GitHub Pages)
 #-------------------------------------------------------------------------------
@@ -8,6 +8,7 @@ pageOrder: order   # Sort the page list in the sidebar by the "order" field
 sdp:               # A link near the look button
   title: SLOSH Display Program
   url: https://noaa-mdl.github.io/sdp/
+repoUrl: https://github.com/NOAA-MDL/slosh   # The "GitHub view" button
 markdown: kramdown
 
 # Only the pages are built; GitHub Pages would try every folder otherwise
